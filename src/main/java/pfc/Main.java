@@ -71,8 +71,35 @@ public class Main {
         return victoire;
     }
 
+    static void afficherRegles() {
+        System.out.println("La pierre bat les ciseaux, les ciseaux battent la feuille,");
+        System.out.println("la feuille bat la pierre. Premier a " + POINTS_POUR_GAGNER + " points !");
+    }
+
     public static void main(String[] args) {
-        System.out.println("=== Pierre - Feuille - Ciseaux ===");
-        jouerMatch();
+        int matchsJoues = 0;
+        int matchsGagnes = 0;
+        int choix;
+        do {
+            System.out.println();
+            System.out.println("=== Pierre - Feuille - Ciseaux ===");
+            System.out.println("1. Jouer un match");
+            System.out.println("2. Voir les regles");
+            System.out.println("3. Voir les statistiques");
+            System.out.println("4. Quitter");
+            choix = lireEntier("Ton choix : ", 1, 4);
+
+            if (choix == 1) {
+                matchsJoues++;
+                if (jouerMatch()) {
+                    matchsGagnes++;
+                }
+            } else if (choix == 2) {
+                afficherRegles();
+            } else if (choix == 3) {
+                System.out.println("Matchs joues : " + matchsJoues + ", gagnes : " + matchsGagnes);
+            }
+        } while (choix != 4);
+        System.out.println("A bientot !");
     }
 }
