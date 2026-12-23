@@ -9,6 +9,7 @@ import java.util.Scanner;
 public class Main {
 
     static final String[] COUPS = {"Pierre", "Feuille", "Ciseaux"};
+    static final int POINTS_POUR_GAGNER = 3;
     static Scanner clavier = new Scanner(System.in);
     static Random hasard = new Random();
 
@@ -51,8 +52,27 @@ public class Main {
         return resultat;
     }
 
+    // Joue un match : le premier a POINTS_POUR_GAGNER points l'emporte
+    static boolean jouerMatch() {
+        int scoreJoueur = 0;
+        int scoreOrdi = 0;
+        while (scoreJoueur < POINTS_POUR_GAGNER && scoreOrdi < POINTS_POUR_GAGNER) {
+            int resultat = jouerManche();
+            if (resultat == 1) {
+                scoreJoueur++;
+            } else if (resultat == 2) {
+                scoreOrdi++;
+            }
+            System.out.println("Score : toi " + scoreJoueur + " - " + scoreOrdi + " ordinateur");
+            System.out.println();
+        }
+        boolean victoire = scoreJoueur > scoreOrdi;
+        System.out.println(victoire ? "Bravo, tu gagnes le match !" : "Perdu, l'ordinateur gagne le match.");
+        return victoire;
+    }
+
     public static void main(String[] args) {
         System.out.println("=== Pierre - Feuille - Ciseaux ===");
-        jouerManche();
+        jouerMatch();
     }
 }
